@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+ <meta charset="UTF-8" />
+ <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+ <title>Mears Arcade Cove — Standalone</title>
+ <style>
+   body { font-family: system-ui, sans-serif; background: #121212; color: #f5f5f5; margin: 0; padding: 20px; }
+   header { display: flex; justify-content: space-between; align-items: center; max-width: 1100px; margin: 0 auto 24px; gap: 16px; flex-wrap: wrap; }
+   header h1 { margin: 0; }
+   .network-note { flex-basis: 100%; margin: 0; color: #aaa; font-size: .9rem; }
+   #search-bar { padding: 10px 14px; border-radius: 6px; border: 1px solid #333; background: #1e1e1e; color: #fff; width: 260px; font-size: 0.95rem; }
+   button { background: #3b82f6; color: white; border: none; padding: 10px 16px; border-radius: 6px; cursor: pointer; font-weight: 600; }
+   button:hover { background: #2563eb; }
+   button.secondary { background: #333; }
+   button.secondary:hover { background: #444; }
+   .container { max-width: 1100px; margin: 0 auto; }
+   .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 20px; }
+      .card {
+     background: #1e1e1e;
+     border-radius: 10px;
+     overflow: hidden;
+     cursor: pointer;
+     transition: transform 0.15s, border-color 0.15s;
+     border: 1px solid #2e2e2e;
+     display: flex;
+     flex-direction: column;
+   }
+   .card:hover {
+     transform: translateY(-4px);
+     border-color: #3b82f6;
+   }
+   .card img {
+     width: 100%;
+     height: 220px;
+     object-fit: contain;
+     background: #0f0f0f;
+     display: block;
+   }
+
+
+
+
+
+
+   .card h3 { margin: 12px; font-size: 1rem; }
+   .hidden { display: none; }
+   #player-view iframe { width: 100%; height: 78vh; border: none; border-radius: 8px; background: #000; }
+ </style>
+</head>
+<body>
+
+
+
+ <header>
+   <h1>Mears Arcade Cove</h1>
+   <input type="text" id="search-bar" placeholder="Search games..." oninput="filterGames()" />
+   <p class="network-note">Single-file launcher · Game files stream from the internet.</p>
+ </header>
+
+
+
+ <div class="container">
+
+
+
+   <section id="library">
+     <div class="grid" id="game-grid"></div>
+   </section>
+
+
+
+   <section id="player-view" class="hidden">
+     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+       <h2 id="active-game-title" style="margin:0;">Playing Game</h2>
+       <div>
+         <button onclick="goFullscreen()" style="margin-right:8px;">⛶ Fullscreen</button>
+         <button class="secondary" onclick="closeGame()">← Back to Library</button>
+       </div>
+     </div>
+     <iframe id="game-frame" sandbox="allow-scripts allow-same-origin allow-pointer-lock allow-downloads" allowfullscreen></iframe>
+   </section>
+ </div>
+
+
+
+ <script>
+
+
+
+const standaloneGames = {"games/scarletshift.html":{"html":"\u003c!-- Ultimate Game Stash file--> \n\u003c!-- For the regularly updating doc go to https://docs.google.com/document/d/1_FmH3BlSBQI7FGgAQL59-ZPe8eCxs35wel6JUyVaG8Q/ -->\n\u003c!--This is an arcade shooting game. Uses jsdelivr--!>\n\n\u003c!DOCTYPE html>\n\u003chtml lang=\"en\">\n\u003cbase href=\"https://cdn.jsdelivr.net/gh/Stinkalistic/UGS@main/MISC/scarletshift/\">\n\n    \u003c!-- Custom PreHead code is injected here -->\n    \n\n    \u003chead>\n        \u003cmeta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\" />\n        \u003cmeta name=\"apple-mobile-web-app-capable\" content=\"yes\" />\n        \u003cmeta name =\"viewport\" content=\"width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0\" />\n        \u003cmeta name=\"apple-mobile-web-app-status-bar-style\" content=\"black-translucent\" />\n        \u003cmeta charset=\"utf-8\"/>\n\n        \u003c!-- Builtin injector for disabling cache -->\n        \u003cmeta http-equiv=\"pragma\" content=\"no-cache\"/>\n\n        \u003c!-- Set the title bar of the page -->\n        \u003ctitle>Created with GameMaker\u003c/title>\n\n        \u003c!-- Custom PreStyle code is injected here -->\n        \n\n        \u003c!-- Set the background colour of the document -->\n        \u003cstyle>\n            body {\n                background: #0;\n                color: #cccccc;\n                margin: 0px;\n                padding: 0px;\n                border: 0px;\n            }\n\n            canvas {\n                image-rendering: optimizeSpeed;\n                -webkit-interpolation-mode: nearest-neighbor;\n                -ms-touch-action: none;\n                touch-action: none;\n                margin: 0px;\n                padding: 0px;\n                border: 0px;\n            }\n            :-webkit-full-screen #canvas {\n                width: 100%;\n                height: 100%;\n            }\n            :-webkit-full-screen {\n                width: 100%;\n                height: 100%;\n            }\n            \n            /* Custom Runner Styles */\n            div.gm4html5_div_class {\n                margin: 0px;\n                padding: 0px;\n                border: 0px;\n            }\n            div.gm4html5_login {\n                padding: 20px;\n                position: absolute;\n                border: solid 2px #000000;\n                background-color: #404040;\n                color:#00ff00;\n                border-radius: 15px;\n                box-shadow: #101010 20px 20px 40px;\n            }\n            div.gm4html5_cancel_button {\n                float: right;\n            }\n            div.gm4html5_login_button {\n                float: left;\n            }\n            div.gm4html5_login_header {\n                text-align: center;\n            }\n            /* END - Custom Runner Styles */\n            \n        \u003c/style>\n\n        \u003c!-- Custom PostStyle code is injected here -->\n        \n\n        \u003c!-- Builtin injector for injecting flurry analytics code -->\n        \n    \u003c/head>\n\n    \u003c!-- Custom PostHead code is injected here -->\n    \n\n    \u003c!-- Custom PreBody code is injected here -->\n    \n\n    \u003cbody>\n        \u003cdiv class=\"gm4html5_div_class\" id=\"gm4html5_div_id\">\n            \n            \u003c!-- Builtin injector for splash screen -->\n            \n\n            \u003c!-- Create the canvas element the game draws to -->\n            \u003ccanvas id=\"canvas\" width=\"160\" height=\"160\" >\n                \u003cp>Your browser doesn't support HTML5 canvas.\u003c/p>\n            \u003c/canvas>\n        \u003c/div>\n\n        \u003c!-- Run the game code -->\n        \u003cscript type=\"text/javascript\" src=\"html5game/DTJ.js\">\u003c/script>\n\n        \u003c!-- Builtin injector for injecting runner path -->\n        \n\n        \u003cscript>window.onload = GameMaker_Init;\u003c/script>\n\n        \u003c!-- Builtin injector for injecting google analytics code -->\n        \n\n    \u003c/body>\n\n    \u003c!-- Custom PostBody code is injected here -->\n    \n\u003c/html>"},"games/Five Nights at Freddy's.html":{"html":"\u003c!--\nFive Nights at Freddy's downloaded from gn-math! at 11/11/2026\n\nhttps://gn-math.dev\nhttps://discord.gg/gn-math\n-->\n\u003chtml lang=\"en\">\n  \u003chead>\n    \u003cscript\n      async=\"\"\n      src=\"https://www.googletagmanager.com/gtag/js?id=G-L7856P3VNT\"\n    >\u003c/script>\n    \u003cscript>\n      window.dataLayer = window.dataLayer || [];\n      function gtag() {\n        dataLayer.push(arguments);\n      }\n      gtag(\"js\", new Date());\n      gtag(\"config\", \"G-L7856P3VNT\");\n    \u003c/script>\n\n    \u003cbase href=\"https://cdn.jsdelivr.net/gh/blazerida/fnaf@latest/1/\" />\n    \u003clink rel=\"stylesheet\" type=\"text/css\" href=\"style.css\" />\n    \u003clink rel=\"icon\" type=\"image/x-icon\" href=\"favicon.ico\" />\n  \u003c/head>\n\n  \u003cbody>\n    \u003cdiv\n      style=\"display: inline-block; -webkit-user-select: none; text-align: left\"\n    >\n      \u003ccanvas id=\"MMFCanvas\" width=\"1280\" height=\"720\">\n        Your browser does not support Canvas, Please try again.\n      \u003c/canvas>\n    \u003c/div>\n    \u003cdiv id=\"progress-container\">\n      \u003cdiv style=\"margin-bottom: 6px\">\n        Downloading...\n        \u003cspan id=\"download-text\">0%\u003c/span>\n      \u003c/div>\n      \u003cdiv\n        style=\"\n          width: 100%;\n          background: #444;\n          border-radius: 6px;\n          overflow: hidden;\n        \"\n      >\n        \u003cdiv\n          id=\"download-bar\"\n          style=\"\n            height: 10px;\n            background: #3b82f6;\n            width: 0%;\n            transition: width 0.2s;\n          \"\n        >\u003c/div>\n      \u003c/div>\n      \u003cdiv style=\"margin: 12px 0 6px\">\n        Extracting...\n        \u003cspan id=\"extract-text\">0%\u003c/span>\n      \u003c/div>\n      \u003cdiv\n        style=\"\n          width: 100%;\n          background: #444;\n          border-radius: 6px;\n          overflow: hidden;\n        \"\n      >\n        \u003cdiv\n          id=\"extract-bar\"\n          style=\"\n            height: 10px;\n            background: #10b981;\n            width: 0%;\n            transition: width 0.2s;\n          \"\n        >\u003c/div>\n      \u003c/div>\n    \u003c/div>\n    \u003cscript src=\"https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js\">\u003c/script>\n    \u003cscript src=\"main.js\">\u003c/script>\n  \u003c/body>\n\u003c/html>\n"},"games/Five Nights at Freddy's 2.html":{"html":"\u003c!--\nFive Nights at Freddy's 2 downloaded from gn-math! at 11/11/2026\n\nhttps://gn-math.dev\nhttps://discord.gg/gn-math\n-->\n\u003chtml lang=\"en\">\n  \u003chead>\n    \u003cscript\n      async=\"\"\n      src=\"https://www.googletagmanager.com/gtag/js?id=G-L7856P3VNT\"\n    >\u003c/script>\n    \u003cscript>\n      window.dataLayer = window.dataLayer || [];\n      function gtag() {\n        dataLayer.push(arguments);\n      }\n      gtag(\"js\", new Date());\n      gtag(\"config\", \"G-L7856P3VNT\");\n    \u003c/script>\n\n    \u003cbase href=\"https://cdn.jsdelivr.net/gh/blazerida/fnaf@latest/2/\" />\n    \u003clink rel=\"stylesheet\" type=\"text/css\" href=\"style.css\" />\n    \u003clink rel=\"icon\" type=\"image/x-icon\" href=\"favicon.ico\" />\n  \u003c/head>\n\n  \u003cbody>\n    \u003cdiv\n      style=\"display: inline-block; -webkit-user-select: none; text-align: left\"\n    >\n      \u003ccanvas id=\"MMFCanvas\" width=\"1280\" height=\"720\">\n        Your browser does not support Canvas, Please try again.\n      \u003c/canvas>\n    \u003c/div>\n    \u003cdiv id=\"progress-container\">\n      \u003cdiv style=\"margin-bottom: 6px\">\n        Downloading...\n        \u003cspan id=\"download-text\">0%\u003c/span>\n      \u003c/div>\n      \u003cdiv\n        style=\"\n          width: 100%;\n          background: #444;\n          border-radius: 6px;\n          overflow: hidden;\n        \"\n      >\n        \u003cdiv\n          id=\"download-bar\"\n          style=\"\n            height: 10px;\n            background: #3b82f6;\n            width: 0%;\n            transition: width 0.2s;\n          \"\n        >\u003c/div>\n      \u003c/div>\n      \u003cdiv style=\"margin: 12px 0 6px\">\n        Extracting...\n        \u003cspan id=\"extract-text\">0%\u003c/span>\n      \u003c/div>\n      \u003cdiv\n        style=\"\n          width: 100%;\n          background: #444;\n          border-radius: 6px;\n          overflow: hidden;\n        \"\n      >\n        \u003cdiv\n          id=\"extract-bar\"\n          style=\"\n            height: 10px;\n            background: #10b981;\n            width: 0%;\n            transition: width 0.2s;\n          \"\n        >\u003c/div>\n      \u003c/div>\n    \u003c/div>\n    \u003cscript src=\"https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js\">\u003c/script>\n    \u003cscript src=\"main.js\">\u003c/script>\n  \u003c/body>\n\u003c/html>\n"},"games/Five Nights at Freddy's 3.html":{"html":"\u003c!--\nFive Nights at Freddy's 3 downloaded from gn-math! at 11/11/2026\n\nhttps://gn-math.dev\nhttps://discord.gg/gn-math\n-->\n\u003chtml lang=\"en\">\n  \u003chead>\n    \u003cscript\n      async=\"\"\n      src=\"https://www.googletagmanager.com/gtag/js?id=G-L7856P3VNT\"\n    >\u003c/script>\n    \u003cscript>\n      window.dataLayer = window.dataLayer || [];\n      function gtag() {\n        dataLayer.push(arguments);\n      }\n      gtag(\"js\", new Date());\n      gtag(\"config\", \"G-L7856P3VNT\");\n    \u003c/script>\n\n    \u003cbase href=\"https://cdn.jsdelivr.net/gh/blazerida/fnaf@latest/3/\" />\n    \u003clink rel=\"stylesheet\" type=\"text/css\" href=\"style.css\" />\n    \u003clink rel=\"icon\" type=\"image/x-icon\" href=\"favicon.ico\" />\n  \u003c/head>\n\n  \u003cbody>\n    \u003cdiv\n      style=\"display: inline-block; -webkit-user-select: none; text-align: left\"\n    >\n      \u003ccanvas id=\"MMFCanvas\" width=\"1280\" height=\"720\">\n        Your browser does not support Canvas, Please try again.\n      \u003c/canvas>\n    \u003c/div>\n    \u003cdiv id=\"progress-container\">\n      \u003cdiv style=\"margin-bottom: 6px\">\n        Downloading...\n        \u003cspan id=\"download-text\">0%\u003c/span>\n      \u003c/div>\n      \u003cdiv\n        style=\"\n          width: 100%;\n          background: #444;\n          border-radius: 6px;\n          overflow: hidden;\n        \"\n      >\n        \u003cdiv\n          id=\"download-bar\"\n          style=\"\n            height: 10px;\n            background: #3b82f6;\n            width: 0%;\n            transition: width 0.2s;\n          \"\n        >\u003c/div>\n      \u003c/div>\n      \u003cdiv style=\"margin: 12px 0 6px\">\n        Extracting...\n        \u003cspan id=\"extract-text\">0%\u003c/span>\n      \u003c/div>\n      \u003cdiv\n        style=\"\n          width: 100%;\n          background: #444;\n          border-radius: 6px;\n          overflow: hidden;\n        \"\n      >\n        \u003cdiv\n          id=\"extract-bar\"\n          style=\"\n            height: 10px;\n            background: #10b981;\n            width: 0%;\n            transition: width 0.2s;\n          \"\n        >\u003c/div>\n      \u003c/div>\n    \u003c/div>\n    \u003cscript src=\"https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js\">\u003c/script>\n    \u003cscript src=\"main.js\">\u003c/script>\n  \u003c/body>\n\u003c/html>\n"},"games/Five Nights at Freddy's 4.html":{"html":"\u003c!--\nFive Nights at Freddy's 4 downloaded from gn-math! at 11/11/2026\n\nhttps://gn-math.dev\nhttps://discord.gg/gn-math\n-->\n\u003chtml lang=\"en\">\n  \u003chead>\n    \u003cscript\n      async=\"\"\n      src=\"https://www.googletagmanager.com/gtag/js?id=G-L7856P3VNT\"\n    >\u003c/script>\n    \u003cscript>\n      window.dataLayer = window.dataLayer || [];\n      function gtag() {\n        dataLayer.push(arguments);\n      }\n      gtag(\"js\", new Date());\n      gtag(\"config\", \"G-L7856P3VNT\");\n    \u003c/script>\n\n    \u003cbase href=\"https://cdn.jsdelivr.net/gh/blazerida/fnaf@latest/4/\" />\n    \u003clink rel=\"stylesheet\" type=\"text/css\" href=\"style.css\" />\n    \u003clink rel=\"icon\" type=\"image/x-icon\" href=\"favicon.ico\" />\n  \u003c/head>\n\n  \u003cbody>\n    \u003cdiv\n      style=\"display: inline-block; -webkit-user-select: none; text-align: left\"\n    >\n      \u003ccanvas id=\"MMFCanvas\" width=\"1280\" height=\"720\">\n        Your browser does not support Canvas, Please try again.\n      \u003c/canvas>\n    \u003c/div>\n    \u003cdiv id=\"progress-container\">\n      \u003cdiv style=\"margin-bottom: 6px\">\n        Downloading...\n        \u003cspan id=\"download-text\">0%\u003c/span>\n      \u003c/div>\n      \u003cdiv\n        style=\"\n          width: 100%;\n          background: #444;\n          border-radius: 6px;\n          overflow: hidden;\n        \"\n      >\n        \u003cdiv\n          id=\"download-bar\"\n          style=\"\n            height: 10px;\n            background: #3b82f6;\n            width: 0%;\n            transition: width 0.2s;\n          \"\n        >\u003c/div>\n      \u003c/div>\n      \u003cdiv style=\"margin: 12px 0 6px\">\n        Extracting...\n        \u003cspan id=\"extract-text\">0%\u003c/span>\n      \u003c/div>\n      \u003cdiv\n        style=\"\n          width: 100%;\n          background: #444;\n          border-radius: 6px;\n          overflow: hidden;\n        \"\n      >\n        \u003cdiv\n          id=\"extract-bar\"\n          style=\"\n            height: 10px;\n            background: #10b981;\n            width: 0%;\n            transition: width 0.2s;\n          \"\n        >\u003c/div>\n      \u003c/div>\n    \u003c/div>\n    \u003cscript src=\"https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js\">\u003c/script>\n    \u003cscript src=\"main.js\">\u003c/script>\n  \u003c/body>\n\u003c/html>\n"},"games/Five Nights at Freddy's_ Into The Pit.html":{"html":"\u003c!--\nFive Nights at Freddy's: Into The Pit downloaded from gn-math! at 11/11/2026\n\nhttps://gn-math.dev\nhttps://discord.gg/gn-math\n-->\n\u003c!DOCTYPE html>\n\u003chtml lang=\"en-us\">\n  \u003chead>\n    \u003cbase\n      href=\"https://cdn.jsdelivr.net/gh/web-ports/fnaf-into-the-pit@main/\"\n    />\n    \u003cmeta charset=\"utf-8\" />\n    \u003cmeta http-equiv=\"Content-Type\" content=\"text/html; charset=utf-8\" />\n    \u003cstyle>\n      html,\n      body {\n        padding: 0;\n        margin: 0;\n        width: 100%;\n        height: 100%;\n        overflow: hidden;\n      }\n\n      #unity-container,\n      #unity-container.unity-desktop,\n      #unity-container.unity-mobile {\n        position: fixed;\n        left: 0;\n        top: 0;\n        width: 100vw;\n        height: 100vh;\n        transform: none;\n        overflow: hidden;\n      }\n\n      #unity-canvas,\n      .unity-mobile #unity-canvas {\n        display: block;\n        width: 100% !important;\n        height: 100% !important;\n        background: #231f20;\n      }\n\n      #unity-loading-bar {\n        position: absolute;\n        left: 50%;\n        top: 50%;\n        transform: translate(-50%, -50%);\n        display: none;\n      }\n\n      #unity-logo {\n        width: 154px;\n        height: 130px;\n        background: url(\"unity-logo-dark.png\") no-repeat center;\n      }\n\n      #unity-progress-bar-empty {\n        width: 141px;\n        height: 18px;\n        margin-top: 10px;\n        margin-left: 6.5px;\n        background: url(\"progress-bar-empty-dark.png\") no-repeat center;\n      }\n\n      #unity-progress-bar-full {\n        width: 0%;\n        height: 18px;\n        margin-top: 10px;\n        background: url(\"progress-bar-full-dark.png\") no-repeat center;\n      }\n\n      #unity-footer {\n        position: relative;\n      }\n\n      .unity-mobile #unity-footer {\n        display: none;\n      }\n\n      #unity-webgl-logo {\n        float: left;\n        width: 204px;\n        height: 38px;\n        background: url(\"webgl-logo.png\") no-repeat center;\n      }\n\n      #unity-build-title {\n        float: right;\n        margin-right: 10px;\n        line-height: 38px;\n        font-family: arial;\n        font-size: 18px;\n      }\n\n      #unity-fullscreen-button {\n        float: right;\n        width: 38px;\n        height: 38px;\n        background: url(\"fullscreen-button.png\") no-repeat center;\n      }\n\n      #unity-warning {\n        position: absolute;\n        left: 50%;\n        top: 5%;\n        transform: translateX(-50%);\n        background: white;\n        padding: 10px;\n        display: none;\n      }\n\n      #loading-text {\n        position: fixed;\n        top: 20px;\n        left: 0;\n        width: 100%;\n        margin: 0 !important;\n        z-index: 9999;\n        pointer-events: none;\n      }\n\n      #loading-text {\n        font-weight: bold;\n        background: linear-gradient(\n          270deg,\n          #ff0000,\n          #ff7f00,\n          #ffff00,\n          #00ff00,\n          #0000ff,\n          #4b0082,\n          #8f00ff\n        );\n        background-size: 400% 400%;\n        -webkit-background-clip: text;\n        -webkit-text-fill-color: transparent;\n        animation: rainbow 3s ease infinite;\n      }\n\n      @keyframes rainbow {\n        0% {\n          background-position: 0% 50%;\n        }\n        50% {\n          background-position: 100% 50%;\n        }\n        100% {\n          background-position: 0% 50%;\n        }\n      }\n    \u003c/style>\n  \u003c/head>\n  \u003cbody>\n    \u003cdiv\n      id=\"loading-text\"\n      style=\"\n        color: white;\n        font-size: 48px;\n        font-family: cursive;\n        text-align: center;\n        margin-top: 20px;\n      \"\n    >\n      LOADING...\n    \u003c/div>\n    \u003cdiv id=\"unity-container\">\n      \u003ccanvas id=\"unity-canvas\" width=\"960\" height=\"600\" tabindex=\"-1\">\u003c/canvas>\n      \u003cdiv id=\"unity-loading-bar\">\n        \u003cdiv id=\"unity-logo\">\u003c/div>\n        \u003cdiv id=\"unity-progress-bar-empty\">\n          \u003cdiv id=\"unity-progress-bar-full\">\u003c/div>\n        \u003c/div>\n      \u003c/div>\n      \u003cdiv id=\"unity-warning\">\u003c/div>\n    \u003c/div>\n    \u003cscript>\n      var loadingText = document.querySelector(\"#loading-text\");\n      let totalBytes = 0;\n      let loadedBytes = 0;\n      async function fetchWithProgress(url) {\n        const response = await fetch(url);\n        const reader = response.body.getReader();\n        let chunks = [];\n        let received = 0;\n        while (true) {\n          const { done, value } = await reader.read();\n          if (done) break;\n          received += value.length;\n          loadedBytes += value.length;\n          chunks.push(value);\n          let mbDone = (loadedBytes / (1024 * 1024)).toFixed(2);\n          let mbTotal = \"645.25\";\n          loadingText.textContent = `LOADING... ${mbDone} MB / ${mbTotal} MB`;\n        }\n        let fullBuffer = new Uint8Array(received);\n        let offset = 0;\n        for (let chunk of chunks) {\n          fullBuffer.set(chunk, offset);\n          offset += chunk.length;\n        }\n        return fullBuffer.buffer;\n      }\n      async function mergeFiles(fileParts, cacheKey) {\n        const cache = await caches.open(\"intothepit-cache\");\n        const cachedResponse = await cache.match(cacheKey);\n        if (cachedResponse) {\n          const blob = await cachedResponse.blob();\n          return URL.createObjectURL(blob);\n        }\n        const buffers = await Promise.all(\n          fileParts.map((part) => fetchWithProgress(part)),\n        );\n        const mergedBlob = new Blob(buffers);\n        const response = new Response(mergedBlob);\n        await cache.put(cacheKey, response);\n        return URL.createObjectURL(mergedBlob);\n      }\n      function getParts(file, start, end) {\n        let parts = [];\n        for (let i = start; i \u003c= end; i++) {\n          parts.push(file + \".part\" + i);\n        }\n        return parts;\n      }\n      (async () => {\n        const [dataUrl, wasmUrl, prebundle] = await Promise.all([\n          mergeFiles(\n            getParts(\"Build/INTOTHEPIT.data\", 1, 26),\n            \"INTOTHEPIT.data\",\n          ),\n          mergeFiles(\n            getParts(\"Build/INTOTHEPIT.wasm\", 1, 5),\n            \"INTOTHEPIT.wasm\",\n          ),\n          mergeFiles(\n            getParts(\n              \"StreamingAssets/aa/WebGL/webglprefabs_assets_all_5ea291f575ddd5dc7ae765c62c8e6be3.bundle\",\n              1,\n              3,\n            ),\n            \"webglprefabs_assets_all_5ea291f575ddd5dc7ae765c62c8e6be3.bundle\",\n          ),\n        ]);\n        var container = document.querySelector(\"#unity-container\");\n        var canvas = document.querySelector(\"#unity-canvas\");\n        var loadingBar = document.querySelector(\"#unity-loading-bar\");\n        var progressBarFull = document.querySelector(\n          \"#unity-progress-bar-full\",\n        );\n        var warningBanner = document.querySelector(\"#unity-warning\");\n        function unityShowBanner(msg, type) {}\n        const originalOpen = XMLHttpRequest.prototype.open;\n        XMLHttpRequest.prototype.open = function (method, url, ...rest) {\n          if (\n            url.includes(\n              \"webglprefabs_assets_all_5ea291f575ddd5dc7ae765c62c8e6be3.bundle\",\n            )\n          ) {\n            url = prebundle;\n          }\n          return originalOpen.call(this, method, url, ...rest);\n        };\n        var config = {\n          dataUrl: dataUrl,\n          frameworkUrl: \"Build/INTOTHEPIT.framework.js\",\n          codeUrl: wasmUrl,\n          streamingAssetsUrl: \"StreamingAssets\",\n          companyName: \"Mega Cat Studios\",\n          productName: \"Five Nights at Freddy's Into the Pit\",\n          productVersion: \"Release 1.0.11.7\",\n          showBanner: unityShowBanner,\n        };\n        if (/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)) {\n          var meta = document.createElement(\"meta\");\n          meta.name = \"viewport\";\n          meta.content =\n            \"width=device-width, height=device-height, initial-scale=1.0, user-scalable=no, shrink-to-fit=yes\";\n          document.getElementsByTagName(\"head\")[0].appendChild(meta);\n        }\n        loadingBar.style.display = \"block\";\n        var script = document.createElement(\"script\");\n        script.src = \"Build/INTOTHEPIT.loader.js\";\n        script.onload = () => {\n          createUnityInstance(canvas, config, (progress) => {\n            progressBarFull.style.width = 100 * progress + \"%\";\n          })\n            .then((unityInstance) => {\n              loadingBar.style.display = \"none\";\n              loadingText.remove();\n            })\n            .catch((message) => {\n              alert(message);\n            });\n        };\n        document.body.appendChild(script);\n      })();\n    \u003c/script>\n  \u003c/body>\n\u003c/html>\n"},"games/Five Nights at Freddy's_ Pizza Simulator.html":{"html":"\u003c!--\nFive Nights at Freddy's: Pizza Simulator downloaded from gn-math! at 11/11/2026\n\nhttps://gn-math.dev\nhttps://discord.gg/gn-math\n-->\n\u003chtml lang=\"en\">\n  \u003chead>\n    \u003cscript\n      async=\"\"\n      src=\"https://www.googletagmanager.com/gtag/js?id=G-L7856P3VNT\"\n    >\u003c/script>\n    \u003cscript>\n      window.dataLayer = window.dataLayer || [];\n      function gtag() {\n        dataLayer.push(arguments);\n      }\n      gtag(\"js\", new Date());\n      gtag(\"config\", \"G-L7856P3VNT\");\n    \u003c/script>\n\n    \u003cbase\n      href=\"https://cdn.jsdelivr.net/gh/blazerida/fnaf@f9b32ba6486504f1f6a2117c3201590fcbb132c5/ps/\"\n    />\n    \u003clink rel=\"stylesheet\" type=\"text/css\" href=\"style.css\" />\n    \u003clink rel=\"icon\" type=\"image/x-icon\" href=\"favicon.ico\" />\n  \u003c/head>\n\n  \u003cbody>\n    \u003cdiv\n      style=\"display: inline-block; -webkit-user-select: none; text-align: left\"\n    >\n      \u003ccanvas id=\"MMFCanvas\" width=\"1280\" height=\"720\">\n        Your browser does not support Canvas, Please try again.\n      \u003c/canvas>\n    \u003c/div>\n    \u003cdiv id=\"progress-container\">\n      \u003cdiv style=\"margin-bottom: 6px\">\n        Downloading...\n        \u003cspan id=\"download-text\">0%\u003c/span>\n      \u003c/div>\n      \u003cdiv\n        style=\"\n          width: 100%;\n          background: #444;\n          border-radius: 6px;\n          overflow: hidden;\n        \"\n      >\n        \u003cdiv\n          id=\"download-bar\"\n          style=\"\n            height: 10px;\n            background: #3b82f6;\n            width: 0%;\n            transition: width 0.2s;\n          \"\n        >\u003c/div>\n      \u003c/div>\n      \u003cdiv style=\"margin: 12px 0 6px\">\n        Extracting...\n        \u003cspan id=\"extract-text\">0%\u003c/span>\n      \u003c/div>\n      \u003cdiv\n        style=\"\n          width: 100%;\n          background: #444;\n          border-radius: 6px;\n          overflow: hidden;\n        \"\n      >\n        \u003cdiv\n          id=\"extract-bar\"\n          style=\"\n            height: 10px;\n            background: #10b981;\n            width: 0%;\n            transition: width 0.2s;\n          \"\n        >\u003c/div>\n      \u003c/div>\n    \u003c/div>\n    \u003cscript src=\"https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js\">\u003c/script>\n    \u003cscript src=\"main.js\">\u003c/script>\n  \u003c/body>\n\u003c/html>\n"},"games/Five Nights at Freddy's_ Sister Location.html":{"html":"\u003c!--\nFive Nights at Freddy's: Sister Location downloaded from gn-math! at 11/11/2026\n\nhttps://gn-math.dev\nhttps://discord.gg/gn-math\n-->\n\u003chtml lang=\"en\">\n  \u003chead>\n    \u003cscript\n      async=\"\"\n      src=\"https://www.googletagmanager.com/gtag/js?id=G-L7856P3VNT\"\n    >\u003c/script>\n    \u003cscript>\n      window.dataLayer = window.dataLayer || [];\n      function gtag() {\n        dataLayer.push(arguments);\n      }\n      gtag(\"js\", new Date());\n      gtag(\"config\", \"G-L7856P3VNT\");\n    \u003c/script>\n\n    \u003cbase href=\"https://cdn.jsdelivr.net/gh/blazerida/fnaf@main/sl/\" />\n    \u003clink rel=\"stylesheet\" type=\"text/css\" href=\"style.css\" />\n    \u003clink rel=\"icon\" type=\"image/x-icon\" href=\"favicon.ico\" />\n  \u003c/head>\n\n  \u003cbody>\n    \u003cdiv\n      style=\"display: inline-block; -webkit-user-select: none; text-align: left\"\n    >\n      \u003ccanvas id=\"MMFCanvas\" width=\"1280\" height=\"720\">\n        Your browser does not support Canvas, Please try again.\n      \u003c/canvas>\n    \u003c/div>\n    \u003cdiv id=\"progress-container\">\n      \u003cdiv style=\"margin-bottom: 6px\">\n        Downloading...\n        \u003cspan id=\"download-text\">0%\u003c/span>\n      \u003c/div>\n      \u003cdiv\n        style=\"\n          width: 100%;\n          background: #444;\n          border-radius: 6px;\n          overflow: hidden;\n        \"\n      >\n        \u003cdiv\n          id=\"download-bar\"\n          style=\"\n            height: 10px;\n            background: #3b82f6;\n            width: 0%;\n            transition: width 0.2s;\n          \"\n        >\u003c/div>\n      \u003c/div>\n      \u003cdiv style=\"margin: 12px 0 6px\">\n        Extracting...\n        \u003cspan id=\"extract-text\">0%\u003c/span>\n      \u003c/div>\n      \u003cdiv\n        style=\"\n          width: 100%;\n          background: #444;\n          border-radius: 6px;\n          overflow: hidden;\n        \"\n      >\n        \u003cdiv\n          id=\"extract-bar\"\n          style=\"\n            height: 10px;\n            background: #10b981;\n            width: 0%;\n            transition: width 0.2s;\n          \"\n        >\u003c/div>\n      \u003c/div>\n    \u003c/div>\n    \u003cscript src=\"https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js\">\u003c/script>\n    \u003cscript src=\"main.js\">\u003c/script>\n  \u003c/body>\n\u003c/html>\n"},"games/Five Nights at Freddy's_ Ultimate Custom Night.html":{"html":"\u003c!--\nFive Nights at Freddy's: Ultimate Custom Night downloaded from gn-math! at 11/11/2026\n\nhttps://gn-math.dev\nhttps://discord.gg/gn-math\n-->\n\u003chtml lang=\"en\">\n  \u003chead>\n    \u003cscript\n      async=\"\"\n      src=\"https://www.googletagmanager.com/gtag/js?id=G-L7856P3VNT\"\n    >\u003c/script>\n    \u003cscript>\n      window.dataLayer = window.dataLayer || [];\n      function gtag() {\n        dataLayer.push(arguments);\n      }\n      gtag(\"js\", new Date());\n      gtag(\"config\", \"G-L7856P3VNT\");\n    \u003c/script>\n\n    \u003cbase href=\"https://cdn.jsdelivr.net/gh/blazerida/fnaf@latest/ucn/\" />\n    \u003clink rel=\"stylesheet\" type=\"text/css\" href=\"style.css\" />\n    \u003clink rel=\"icon\" type=\"image/x-icon\" href=\"favicon.ico\" />\n  \u003c/head>\n\n  \u003cbody>\n    \u003cdiv\n      style=\"display: inline-block; -webkit-user-select: none; text-align: left\"\n    >\n      \u003ccanvas id=\"MMFCanvas\" width=\"1280\" height=\"720\">\n        Your browser does not support Canvas, Please try again.\n      \u003c/canvas>\n    \u003c/div>\n    \u003cdiv id=\"progress-container\">\n      \u003cdiv style=\"margin-bottom: 6px\">\n        Downloading...\n        \u003cspan id=\"download-text\">0%\u003c/span>\n      \u003c/div>\n      \u003cdiv\n        style=\"\n          width: 100%;\n          background: #444;\n          border-radius: 6px;\n          overflow: hidden;\n        \"\n      >\n        \u003cdiv\n          id=\"download-bar\"\n          style=\"\n            height: 10px;\n            background: #3b82f6;\n            width: 0%;\n            transition: width 0.2s;\n          \"\n        >\u003c/div>\n      \u003c/div>\n      \u003cdiv style=\"margin: 12px 0 6px\">\n        Extracting...\n        \u003cspan id=\"extract-text\">0%\u003c/span>\n      \u003c/div>\n      \u003cdiv\n        style=\"\n          width: 100%;\n          background: #444;\n          border-radius: 6px;\n          overflow: hidden;\n        \"\n      >\n        \u003cdiv\n          id=\"extract-bar\"\n          style=\"\n            height: 10px;\n            background: #10b981;\n            width: 0%;\n            transition: width 0.2s;\n          \"\n        >\u003c/div>\n      \u003c/div>\n    \u003c/div>\n    \u003cscript src=\"https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js\">\u003c/script>\n    \u003cscript src=\"main.js\">\u003c/script>\n  \u003c/body>\n\u003c/html>\n"},"games/Five Nights at Freddy's_ World.html":{"html":"\u003c!--\nFive Nights at Freddy's: World downloaded from gn-math! at 11/11/2026\n\nhttps://gn-math.dev\nhttps://discord.gg/gn-math\n-->\n\u003chtml lang=\"en\">\n  \u003chead>\n    \u003cscript\n      async=\"\"\n      src=\"https://www.googletagmanager.com/gtag/js?id=G-L7856P3VNT\"\n    >\u003c/script>\n    \u003cscript>\n      window.dataLayer = window.dataLayer || [];\n      function gtag() {\n        dataLayer.push(arguments);\n      }\n      gtag(\"js\", new Date());\n      gtag(\"config\", \"G-L7856P3VNT\");\n    \u003c/script>\n\n    \u003cbase href=\"https://cdn.jsdelivr.net/gh/blazerida/fnaf@latest/w/\" />\n    \u003clink rel=\"stylesheet\" type=\"text/css\" href=\"style.css\" />\n    \u003clink rel=\"icon\" type=\"image/x-icon\" href=\"favicon.ico\" />\n  \u003c/head>\n\n  \u003cbody>\n    \u003cdiv\n      style=\"display: inline-block; -webkit-user-select: none; text-align: left\"\n    >\n      \u003ccanvas id=\"MMFCanvas\" width=\"1280\" height=\"720\">\n        Your browser does not support Canvas, Please try again.\n      \u003c/canvas>\n    \u003c/div>\n    \u003cdiv id=\"progress-container\">\n      \u003cdiv style=\"margin-bottom: 6px\">\n        Downloading...\n        \u003cspan id=\"download-text\">0%\u003c/span>\n      \u003c/div>\n      \u003cdiv\n        style=\"\n          width: 100%;\n          background: #444;\n          border-radius: 6px;\n          overflow: hidden;\n        \"\n      >\n        \u003cdiv\n          id=\"download-bar\"\n          style=\"\n            height: 10px;\n            background: #3b82f6;\n            width: 0%;\n            transition: width 0.2s;\n          \"\n        >\u003c/div>\n      \u003c/div>\n      \u003cdiv style=\"margin: 12px 0 6px\">\n        Extracting...\n        \u003cspan id=\"extract-text\">0%\u003c/span>\n      \u003c/div>\n      \u003cdiv\n        style=\"\n          width: 100%;\n          background: #444;\n          border-radius: 6px;\n          overflow: hidden;\n        \"\n      >\n        \u003cdiv\n          id=\"extract-bar\"\n          style=\"\n            height: 10px;\n            background: #10b981;\n            width: 0%;\n            transition: width 0.2s;\n          \"\n        >\u003c/div>\n      \u003c/div>\n    \u003c/div>\n    \u003cscript src=\"https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js\">\u003c/script>\n    \u003cscript src=\"main.js\">\u003c/script>\n  \u003c/body>\n\u003c/html>\n"},"games/bad.html":{"src":"https://timber249.b-cdn.net/games/bad/index.html"},"games/balatro.html":{"src":"https://timber249.b-cdn.net/games/balatro/index.html"},"games/bendy.html":{"src":"https://timber249.b-cdn.net/games/bendy/index.html"},"games/brawlhalla.html":{"src":"https://timber249.b-cdn.net/games/brawlhalla/index.html"},"games/brotato.html":{"src":"https://timber249.b-cdn.net/games/brotato/index.html"},"games/clustertruck.html":{"src":"https://timber249.b-cdn.net/games/clustertruck/index.html"},"games/cotl.html":{"src":"https://timber249.b-cdn.net/games/cotl/index.html"},"games/deadseat.html":{"src":"https://timber249.b-cdn.net/games/deadseat/index.html"},"games/diceamillion.html":{"src":"https://timber249.b-cdn.net/gamefile/diceamillion.html"},"games/dst.html":{"src":"https://timber249.b-cdn.net/games/dst/index.html"},"games/endacopia.html":{"src":"https://timber249.b-cdn.net/games/endacopia/index.html"},"games/gamble.html":{"src":"https://timber249.b-cdn.net/games/gamble/index.html"},"games/gambonanza.html":{"src":"https://timber249.b-cdn.net/games/gambonanza/index.html"},"games/games.html":{"src":"https://timber249.b-cdn.net/games/balatromodded/"},"games/gangbeasts.html":{"src":"https://timber249.b-cdn.net/games/gangbeasts/index.html"},"games/geo.html":{"src":"https://timber249.b-cdn.net/games/geo/index.html"},"games/glitchhk.html":{"src":"https://timber249.b-cdn.net/games/glitchhk/index.html"},"games/goi.html":{"src":"https://timber249.b-cdn.net/gamefile/goi.html"},"games/HowToFish.html":{"html":"\u003c!DOCTYPE html>\n\u003chtml lang=\"en-us\">\n\u003chead>\n\u003cmeta charset=\"utf-8\">\n\u003cmeta http-equiv=\"Content-Type\" content=\"text/html; charset=utf-8\">\n\u003cmeta name=\"viewport\" content=\"width=device-width, height=device-height, initial-scale=1.0, user-scalable=no, shrink-to-fit=yes\">\n\u003ctitle>How to Fish\u003c/title>\n\u003cstyle>\nhtml, body {\n  width: 100%;\n  height: 100%;\n  margin: 0;\n  padding: 0;\n  overflow: hidden;\n  background: #000;\n}\n#unity-container {\n  position: absolute;\n  top: 0;\n  left: 0;\n  width: 100%;\n  height: 100%;\n  transform: none;\n}\n#unity-canvas {\n  display: block;\n  width: 100%;\n  height: 100%;\n  background: #000;\n  outline: none;\n}\n#unity-loading-bar {\n  position: absolute;\n  top: 50%;\n  left: 50%;\n  transform: translate(-50%, -50%);\n  display: none;\n  width: 280px;\n}\n#unity-progress-bar-empty {\n  width: 100%;\n  height: 4px;\n  background: #333;\n  border-radius: 2px;\n  overflow: hidden;\n}\n#unity-progress-bar-full {\n  width: 0%;\n  height: 100%;\n  background: #fff;\n}\n#unity-status {\n  margin-top: 10px;\n  text-align: center;\n  font-family: arial, sans-serif;\n  font-size: 12px;\n  color: #999;\n  white-space: nowrap;\n  overflow: hidden;\n  text-overflow: ellipsis;\n}\n#unity-warning {\n  position: absolute;\n  top: 12px;\n  left: 50%;\n  transform: translateX(-50%);\n  font-family: arial, sans-serif;\n  font-size: 12px;\n  color: #d9a441;\n}\n#unity-error {\n  position: absolute;\n  top: 50%;\n  left: 50%;\n  transform: translate(-50%, -50%);\n  display: none;\n  max-width: 80%;\n  text-align: center;\n  font-family: arial, sans-serif;\n  font-size: 13px;\n  color: #d97070;\n  line-height: 1.5;\n}\n\u003c/style>\n\u003c/head>\n\u003cbody>\n\u003cdiv id=\"unity-container\">\n\u003ccanvas id=\"unity-canvas\" tabindex=\"-1\">\u003c/canvas>\n\u003cdiv id=\"unity-loading-bar\">\n\u003cdiv id=\"unity-progress-bar-empty\">\n\u003cdiv id=\"unity-progress-bar-full\">\u003c/div>\n\u003c/div>\n\u003cdiv id=\"unity-status\">\u003c/div>\n\u003c/div>\n\u003cdiv id=\"unity-warning\"> \u003c/div>\n\u003cdiv id=\"unity-error\">\u003c/div>\n\u003c/div>\n\u003cscript>\nvar container = document.querySelector(\"#unity-container\");\nvar canvas = document.querySelector(\"#unity-canvas\");\nvar loadingBar = document.querySelector(\"#unity-loading-bar\");\nvar progressBarFull = document.querySelector(\"#unity-progress-bar-full\");\nvar statusText = document.querySelector(\"#unity-status\");\nvar warningBanner = document.querySelector(\"#unity-warning\");\nvar errorBox = document.querySelector(\"#unity-error\");\n\nfunction showError(msg) {\n  loadingBar.style.display = \"none\";\n  errorBox.style.display = \"block\";\n  errorBox.innerHTML = msg;\n}\n\nfunction unityShowBanner(msg, type) {\n  function updateBannerVisibility() {\n    warningBanner.style.display = warningBanner.children.length ? \"block\" : \"none\";\n  }\n  var div = document.createElement(\"div\");\n  div.innerHTML = msg;\n  warningBanner.appendChild(div);\n  if (type != \"error\") {\n    setTimeout(function () {\n      warningBanner.removeChild(div);\n      updateBannerVisibility();\n    }, 5000);\n  }\n  updateBannerVisibility();\n}\n\n// Non-fatal Unity warnings arrive as alert() (\"This page says...\") and as an on-page\n// banner; neither helps a player, so route both to the console.\nwindow.alert = function (m) { console.warn(\"[unity]\", m); };\nunityShowBanner = function (msg, type) { console.warn(\"[unity \" + (type || \"info\") + \"]\", msg); };\n\nvar repoBase = \"https://raw.githubusercontent.com/NotRexed/HowToFishPort/main/\";\nvar buildUrl = repoBase + \"Build\";\nvar loaderUrl = buildUrl + \"/WebGL.loader.js\";\nvar frameworkUrl = buildUrl + \"/WebGL.framework.js\";\nvar dataUrl = buildUrl + \"/WebGL.data\";\nvar wasmUrl = buildUrl + \"/WebGL.wasm\";\n\nvar MAX_PARTS = 128;\nvar objectUrls = [];\n\nfunction basename(url) {\n  return url.split(\"/\").pop();\n}\n\n// raw.githubusercontent answers HEAD, but fall back to a one-byte ranged GET if a proxy or CDN in\n// front of it does not. Returns the byte size, or -1 when the file is absent.\nasync function probeSize(url) {\n  try {\n    var head = await fetch(url, { method: \"HEAD\" });\n    if (head.ok) {\n      var len = parseInt(head.headers.get(\"content-length\") || \"0\", 10);\n      return isNaN(len) ? 0 : len;\n    }\n    if (head.status === 404) return -1;\n  } catch (e) { /* fall through to the ranged GET */ }\n\n  try {\n    var res = await fetch(url, { headers: { Range: \"bytes=0-0\" } });\n    if (!res.ok && res.status !== 206) return -1;\n    var cr = res.headers.get(\"content-range\");\n    if (cr && cr.indexOf(\"/\") !== -1) {\n      var total = parseInt(cr.split(\"/\")[1], 10);\n      if (!isNaN(total)) return total;\n    }\n    return 0;\n  } catch (e) {\n    return -1;\n  }\n}\n\n// The two payloads were split with different tools, so they use different numbering:\n//     WebGL.data.part1 .. .part7    (1-based)\n//     WebGL.wasm.000   .. .003      (0-based, zero padded)\n// Probe each scheme rather than hard-coding counts, so re-splitting needs no edit here.\nasync function discoverParts(url) {\n  var schemes = [\n    function (i) { return url + \".part\" + (i + 1); },\n    function (i) { return url + \".\" + String(i).padStart(3, \"0\"); },\n    function (i) { return url + \".part\" + String(i + 1).padStart(3, \"0\"); },\n  ];\n  for (var s = 0; s \u003c schemes.length; s++) {\n    var naming = schemes[s];\n    var first = await probeSize(naming(0));\n    if (first \u003c 0) continue;\n    var parts = [{ url: naming(0), size: first }];\n    for (var i = 1; i \u003c MAX_PARTS; i++) {\n      var size = await probeSize(naming(i));\n      if (size \u003c 0) break;\n      parts.push({ url: naming(i), size: size });\n    }\n    return parts;\n  }\n  return [];\n}\n\n// One Blob per part, combined into a Blob of Blobs at the end. The browser can back a Blob with\n// disk, so peak memory stays near a single part instead of the whole 126 MB payload.\nasync function fetchPartBlob(url, onBytes) {\n  var res = await fetch(url);\n  if (!res.ok) throw new Error(\"Failed to fetch \" + url + \" (HTTP \" + res.status + \")\");\n  if (!res.body || !res.body.getReader) {\n    var buf = await res.arrayBuffer();\n    onBytes(buf.byteLength);\n    return new Blob([buf]);\n  }\n  var reader = res.body.getReader();\n  var chunks = [];\n  for (;;) {\n    var step = await reader.read();\n    if (step.done) break;\n    chunks.push(step.value);\n    onBytes(step.value.length);\n  }\n  return new Blob(chunks);\n}\n\nasync function resolveUrl(url, mimeType, plan, onBytes, onFile) {\n  var parts = plan[url];\n  if (!parts || !parts.length) return url;   // not split - hand the plain URL to Unity\n  var blobs = [];\n  for (var i = 0; i \u003c parts.length; i++) {\n    onFile(basename(parts[i].url));\n    blobs.push(await fetchPartBlob(parts[i].url, onBytes));\n  }\n  var objUrl = URL.createObjectURL(new Blob(blobs, { type: mimeType }));\n  objectUrls.push(objUrl);\n  return objUrl;\n}\n\n// raw.githubusercontent serves .js as text/plain with X-Content-Type-Options: nosniff, so a plain\n// \u003cscript src> pointing at it is refused. Fetch the text and re-serve it from a blob: URL instead.\nasync function fetchAsScriptBlob(url) {\n  statusText.textContent = basename(url);\n  var res = await fetch(url);\n  if (!res.ok) throw new Error(\"Failed to fetch \" + url + \" (HTTP \" + res.status + \")\");\n  var text = await res.text();\n  var objUrl = URL.createObjectURL(new Blob([text], { type: \"text/javascript\" }));\n  objectUrls.push(objUrl);\n  return objUrl;\n}\n\nasync function boot() {\n  loadingBar.style.display = \"block\";\n  statusText.textContent = \"Checking files...\";\n\n  var plan = {};\n  plan[dataUrl] = await discoverParts(dataUrl);\n  plan[wasmUrl] = await discoverParts(wasmUrl);\n\n  if (!plan[dataUrl].length && (await probeSize(dataUrl)) \u003c 0) {\n    throw new Error(\"Could not find WebGL.data or any of its parts in the repo.\");\n  }\n  if (!plan[wasmUrl].length && (await probeSize(wasmUrl)) \u003c 0) {\n    throw new Error(\"Could not find WebGL.wasm or any of its parts in the repo.\");\n  }\n\n  var totalBytes = 0;\n  Object.keys(plan).forEach(function (k) {\n    plan[k].forEach(function (p) { totalBytes += p.size; });\n  });\n\n  var loadedBytes = 0;\n  var currentFile = \"\";\n  function onBytes(n) {\n    loadedBytes += n;\n    if (totalBytes > 0) {\n      var frac = Math.min(loadedBytes / totalBytes, 1);\n      // Downloading is the bulk of the wait, so give it 90% of the bar and leave 10% for Unity.\n      progressBarFull.style.width = (frac * 90) + \"%\";\n      statusText.textContent = currentFile + \" - \" + Math.round(frac * 100) + \"%\";\n    }\n  }\n  function onFile(name) {\n    currentFile = name;\n    statusText.textContent = currentFile;\n  }\n\n  // Sequential on purpose: two multi-hundred-megabyte downloads at once just fight for bandwidth.\n  var resolvedWasm = await resolveUrl(wasmUrl, \"application/wasm\", plan, onBytes, onFile);\n  var resolvedData = await resolveUrl(dataUrl, \"application/octet-stream\", plan, onBytes, onFile);\n  var resolvedLoader = await fetchAsScriptBlob(loaderUrl);\n  var resolvedFramework = await fetchAsScriptBlob(frameworkUrl);\n\n  statusText.textContent = \"Starting...\";\n\n  var config = {\n    dataUrl: resolvedData,\n    frameworkUrl: resolvedFramework,\n    codeUrl: resolvedWasm,\n    streamingAssetsUrl: repoBase + \"StreamingAssets\",\n    companyName: \"DefaultCompany\",\n    productName: \"ExportedProject\",\n    productVersion: \"1.0\",\n    showBanner: unityShowBanner,\n    // Saves are written to Application.persistentDataPath, which in WebGL is an in-memory\n    // IDBFS mount. Without this nothing is flushed to IndexedDB and every save is lost on\n    // reload - singleplayer included.\n    autoSyncPersistentDataPath: true,\n  };\n\n  if (/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)) {\n    container.className = \"unity-mobile\";\n    canvas.className = \"unity-mobile\";\n  }\n\n  await new Promise(function (resolve, reject) {\n    var script = document.createElement(\"script\");\n    script.src = resolvedLoader;\n    script.onload = resolve;\n    script.onerror = function () { reject(new Error(\"Failed to load \" + loaderUrl)); };\n    document.body.appendChild(script);\n  });\n\n  var unityInstance = await createUnityInstance(canvas, config, function (progress) {\n    progressBarFull.style.width = (90 + progress * 10) + \"%\";\n  });\n\n  window.unityInstance = unityInstance;\n  loadingBar.style.display = \"none\";\n\n  objectUrls.forEach(function (u) { URL.revokeObjectURL(u); });\n  objectUrls = [];\n\n  window.addEventListener(\"keydown\", function (e) {\n    if (e.key === \"F\" || e.key === \"f\") {\n      if (e.target === document.body || e.target === canvas) {\n        unityInstance.SetFullscreen(1);\n      }\n    }\n  });\n}\n\nboot().catch(function (err) {\n  showError(\"\u003cb>Failed to start.\u003c/b>\u003cbr>\" + (err && err.message ? err.message : err));\n  console.error(err);\n});\n\u003c/script>\n\u003c/body>\n\u003c/html>\n"},"games/ironlung.html":{"src":"https://timber249.b-cdn.net/games/ironlung/index.html"},"games/index.html":{"src":"https://timber249.b-cdn.net/games/Cuphead/index.html"},"games/toby_fox.html":{"html":"\u003c!DOCTYPE html>\n\u003chtml>\n\u003chead>\n  \u003cmeta charset=\"UTF-8\">\n  \u003cmeta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  \u003ctitle>Toby Web\u003c/title>\n\u003c/head>\n\u003cbody>\n\u003cscript>\n// jsDelivr caches the @main branch resolution for hours, so resolve the\n// branch to a commit first (one tiny uncached API call), then pull the\n// commit-pinned file — CDN delivery, always current.\nfetch(\"https://api.github.com/repos/Camzzz-vrgt/Toby-Web/commits/main\", { cache: \"no-store\" })\n  .then(r => r.json())\n  .then(d => \"https://cdn.jsdelivr.net/gh/Camzzz-vrgt/Toby-Web@\" + d.sha + \"/tobywebsinglefile.html\")\n  .catch(() => \"https://cdn.jsdelivr.net/gh/Camzzz-vrgt/Toby-Web@main/tobywebsinglefile.html\")\n  .then(url => fetch(url, { cache: \"no-store\" }))\n  .then(r => r.text())\n  .then(h => {\n    document.open();\n    document.write(h);\n    document.close();\n  })\n  .catch(e => alert(e));\n\u003c/script>\n\u003c/body>\n\u003c/html>"}};
+
+const games = [
+ {
+   title: "Scarlet Shift",
+   image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRs68gocBLWtSOvnwSIf_vlxDYpV3yu6Sc79n5_Q5TjIw&s=10",
+   path: "games/scarletshift.html"
+ },
+ {
+   title: "Five Nights at Freddy's 1",
+   image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSBxQPS5CF3XC2VG1R9c4wC5s3arug4CYyVww7NQKrEIg&s=10",
+   path: "games/Five Nights at Freddy's.html"
+ },
+ {
+   title: "Five Nights at Freddy's 2",
+   image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTzpINSXwTbKihGRU7dFYPdGpQs0w20OUmoG1ylymmCyQ&s=10",
+   path: "games/Five Nights at Freddy's 2.html"
+ },
+ {
+   title: "Five Nights at Freddy's 3",
+   image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRAtNlO64T17OsozEyTzBc-SuBZ9qeLKQUMTpGwaqOLsg&s=10",
+   path: "games/Five Nights at Freddy's 3.html"
+ },
+ {
+   title: "Five Nights at Freddy's 4",
+   image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSmfkaVL1cudh8nfWWf9f2ILxZdWxe-fZFGVKNe_w6KaQ&s=10",
+   path: "games/Five Nights at Freddy's 4.html"
+ },
+ {
+   title: "Five Nights at Freddy's Into The Pit",
+   image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTSAXBJyWZ5h0GEqBll1kvwDkypAI1baZZTj5nsADW6-Q&s=10",
+   path: "games/Five Nights at Freddy's_ Into The Pit.html"
+ },
+ {
+   title: "Five Nights at Freddy's Pizza Simulator",
+   image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSBg6sV9cOuFknbBNAMcdo2isEkHE1dtBELUE6sN4_rSg&s=10",
+   path: "games/Five Nights at Freddy's_ Pizza Simulator.html"
+ },
+ {
+   title: "Five Nights at Freddy's Sister Location",
+   image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQk_UNXolwJgPZYLAw4JEyVLnChQLSPncd-nMXa1aq9XQ&s=10",
+   path: "games/Five Nights at Freddy's_ Sister Location.html"
+ },
+ {
+   title: "Five Nights at Freddy's Ultimate Custom Night",
+   image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQbQcBFXEBd0KsKslFUADIeWDlmUWdEgtzNzqlEPar5PQ&s=10",
+   path: "games/Five Nights at Freddy's_ Ultimate Custom Night.html"
+ },
+ {
+   title: "Five Nights at Freddy's World",
+   image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRyT8m96JUQZHErbjNJhEtxFdUpL2a50nDpB2RNHWdtNQ&s=10",
+   path: "games/Five Nights at Freddy's_ World.html"
+ },
+ {
+   title: "Bad Parenting",
+   image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSNAEHrzzepjb797AcNHxskoAlzMN2iirE1lfrveBCj3w&s=10",
+   path: "games/bad.html"
+ },
+ {
+   title: "Balatro",
+   image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQy_lHuHuuzvXspKjAjg1dI5F9wwUEMYWWHQL5plSeeig&s=10",
+   path: "games/balatro.html"
+ },
+ {
+   title: "Bendy and the Ink Machine",
+   image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQJ8lPbYYWjTubJ0wQCjy_69-hMoY6COL6hAhZaooEtpQ&s=10",
+   path: "games/bendy.html"
+ },
+ {
+   title: "Brawlhalla",
+   image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQWx9jX6nEx2AnR95pWU1HtH1BAI_4SLx1D2u1UYXtaYg&s=10",
+   path: "games/brawlhalla.html"
+ },
+ {
+   title: "Brotato",
+   image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRI2bHKDb_ZFCGtQeYtN5-G7YdFYw9Z6e2isWdPGQc2QA&s=10",
+   path: "games/brotato.html"
+ },
+ {
+   title: "Clustertruck",
+   image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ5odGY13pQ-w2PeFLSU_tzUCrRae5PksU0EpGSgBr20w&s=10",
+   path: "games/clustertruck.html"
+ },
+ {
+   title: "Cult of the Lamb",
+   image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQFMTWp1MKlgDQKoNftMqXky_y6naxneigDX9Mhwk8EOw&s=10",
+   path: "games/cotl.html"
+ },
+ {
+   title: "The Deadseat",
+   image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTH7FhyiAdVEZMDgA4T5N7fx_7-ZFz45i716SfTtcmAvQ&s",
+   path: "games/deadseat.html"
+ },
+ {
+   title: "Dice a Million",
+   image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSUo4qfw-GWGdGDnZrxNKJ_FhSyEnJ2Ifj_I_5F9ucXhw&s=10",
+   path: "games/diceamillion.html"
+ },
+ {
+   title: "Don't Starve Together",
+   image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRwv6NlxoAScF173rY54uTAejjmudLoJEpxkbDVs6A6ag&s=10",
+   path: "games/dst.html"
+ },
+ {
+   title: "Endacopia",
+   image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTKgcjmC57JtN9aXMmO1rJQCd0OCOlQqnsSUNslHPky7A&s=10",
+   path: "games/endacopia.html"
+ },
+ {
+   title: "Gamble with your friends",
+   image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRmpCdjKF4r-3XI7g1X1i3dIcFcfYuktn0UH7E0yFSGwQ&s=10",
+   path: "games/gamble.html"
+ },
+ {
+   title: "Gambonanza",
+   image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQSRVI-eqDOYqMxNgWsW5Xhxl2gO1S6mpeGO14H-QK0Ow&s",
+   path: "games/gambonanza.html"
+ },
+ {
+   title: "Balatro Modded",
+   image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSMP-tcIMaTSeeE2ywJUJc3AY6j_fMgUaktMLVdx3p37Q&s=10",
+   path: "games/games.html"
+ },
+ {
+   title: "Gang Beasts",
+   image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQZp6lXOAC9vKTuviyu69750VAs_WST5hLuiP1dYKTvtw&s=10",
+   path: "games/gangbeasts.html"
+ },
+ {
+   title: "Geometry Dash",
+   image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ6qtNnhVD9Gcu68UP8PBVpHdh_M_gYY4VsJUMcyZuiQQ&s",
+   path: "games/geo.html"
+ },
+ {
+   title: "Hollow Knight",
+   image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQbUsdyXJdqFZ3kMNOYgOt5meuxothrTE7YF4uu9cBnGw&s=10",
+   path: "games/glitchhk.html"
+ },
+ {
+   title: "Getting Over It",
+   image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRht05XtdUrwcopp6V8haF7DOVmmANiemMPaAZODGSMnA&s=10",
+   path: "games/goi.html"
+ },
+ {
+   title: "How To Fish",
+   image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRy0IVQwk7CicKd1nhGMusIS3Hfb0Sbr1amLfalVn2YTQ&s=10",
+   path: "games/HowToFish.html"
+ },
+ {
+   title: "Iron Lung",
+   image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQRzdy7OFq-lUhsyIhxrVkQjSh-M91pKSgGPhcTuLyohQ&s=10",
+   path: "games/ironlung.html"
+ },
+ {
+   title: "cuphead",
+   image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQFBL5rw6yUuUnbIdEksVIY9yMnUF-W0i15dkEQji52vQ&s",
+   path: "games/index.html"
+ },
+ {
+   title: "Undertale / Deltarune",
+   image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ0_gNIos7-u2vbT8F97ewMZwzEBWSH-z8YB0SN9lJzzg&s=10",
+   path: "games/toby_fox.html"
+ },
+];
+  
+function renderGrid(list) {
+ const grid = document.getElementById("game-grid");
+ grid.innerHTML = "";
+ const fallbackImg = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(
+   '<svg xmlns="http://www.w3.org" width="400" height="250"><rect width="100%" height="100%" fill="#222"/><text x="50%" y="50%" fill="#888" font-family="sans-serif" font-size="18" dominant-baseline="middle" text-anchor="middle">No Cover</text></svg>'
+ );
+ list.forEach((game) => {
+   const card = document.createElement("div");
+   card.className = "card";
+   card.onclick = () => launchGame(game);
+   const img = document.createElement("img");
+   img.src = game.image;
+   img.alt = game.title;
+   img.onerror = () => { img.onerror = null; img.src = fallbackImg; };
+   const title = document.createElement("h3");
+   title.textContent = game.title;
+   card.appendChild(img);
+   card.appendChild(title);
+   grid.appendChild(card);
+ });
+}
+
+
+
+
+
+
+   function filterGames() {
+     const query = document.getElementById("search-bar").value.toLowerCase();
+     const filtered = games.filter(g => g.title.toLowerCase().includes(query));
+     renderGrid(filtered);
+   }
+
+
+
+   function launchGame(game) {
+     document.getElementById("active-game-title").textContent = game.title;
+     const frame = document.getElementById("game-frame");
+   const entry = standaloneGames[game.path];
+   if (!entry) throw new Error(`No standalone game entry for ${game.path}`);
+   if (entry.html) {
+     frame.removeAttribute("src");
+     frame.srcdoc = entry.html;
+   } else {
+     frame.removeAttribute("srcdoc");
+     frame.src = entry.src;
+   }
+     document.getElementById("library").classList.add("hidden");
+     document.getElementById("search-bar").classList.add("hidden");
+     document.getElementById("player-view").classList.remove("hidden");
+   }
+
+
+
+   function closeGame() {
+     document.getElementById("game-frame").src = "";
+     document.getElementById("player-view").classList.add("hidden");
+     document.getElementById("library").classList.remove("hidden");
+     document.getElementById("search-bar").classList.remove("hidden");
+   }
+
+
+
+   function goFullscreen() {
+     const frame = document.getElementById("game-frame");
+     if (frame.requestFullscreen) frame.requestFullscreen();
+   }
+
+
+
+   renderGrid(games);
+ </script>
+</body>
+</html>
+
